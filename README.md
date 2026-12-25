@@ -13,7 +13,7 @@ Local-first bookkeeping for DeepSeek Harness: record by a sentence or a screensh
 - Record: say "lunch 35 WeChat" in a session, or send a payment screenshot → confirmation card → ledger entry
 - Query: monthly spending / category breakdown / largest transaction / filter by merchant
 - Monthly report: `reports/YYYY-MM.md` (net expense = expenses − refunds)
-- Revise / void: append an `op=revise|void` row; history is never rewritten
+- Revise / void: corrections are recorded as a new entry; your history is never rewritten
 - Two-level categories + rules; WeChat Pay CSV import
 - Sidebar "📒 个人记账" panel: monthly overview · category breakdown · quick add · recent entries · report
 - Optional email statement ingestion (off by default): read-only IMAP → candidates → parse PDF/HTML/CSV → preview → confirm import; multiple mailboxes supported
@@ -22,22 +22,19 @@ Local-first bookkeeping for DeepSeek Harness: record by a sentence or a screensh
 
 - The ledger, index and reports live in `~/.dsh/ledger` on this machine; no payment-platform integration, no cloud upload
 - Email statement ingestion is off by default; it does not go online until you enable it
-- The mailbox is read-only (SELECT / SEARCH / FETCH): no sending, deleting, or flag changes
+- The mailbox is read-only: no sending, deleting, or flag changes
 - Only allowlisted bank domains are accepted; attachments are downloaded only after you tick a candidate
 - Every import needs your confirmation; nothing is posted automatically
-- Mailbox auth codes are stored locally (0600) — never in chat or logs
+- Mailbox auth codes stay on this computer — never in chat or logs
 - Text/images are sent to the model provider for recognition; the LLM only understands and explains — storage and arithmetic are done by local code
 
-### Data directory `~/.dsh/ledger`
+### Your data
 
-| File | Purpose |
-|---|---|
-| `YYYY/MM/DD.csv` | Fact layer (append-only) |
-| `index.db` | SQLite index (rebuildable) |
-| `rules.json` | Category rules |
-| `reports/YYYY-MM.md` | Monthly report snapshot |
-| `email-settings.json` / `email-scan-state.json` / `email-imports/` | Email settings & import log |
-| `.secrets.json` | Mailbox auth codes (0600, never in git) |
+- `YYYY/MM/DD.csv` — one file per day; the source of truth
+- `reports/YYYY-MM.md` — monthly report snapshots
+- `rules.json` — your category rules
+
+The whole directory is plain text: copy it, back it up, or take it with you. Email statement settings and import history live here too; mailbox auth codes are kept separately on this computer and never committed.
 
 ### Development
 
@@ -47,7 +44,7 @@ Local-first bookkeeping for DeepSeek Harness: record by a sentence or a screensh
 - `lib/client.js` — browser client: sidebar entry + overlay panel (with ⚙ Settings)
 - Dependencies: imapflow, mailparser, pdfjs-dist; pdfkit for PDF test fixtures
 
-    cd ~/dsh-ledger && node --test   # 32 tests
+    cd ~/dsh-ledger && node --test
 
 ### Install (plugin market)
 
@@ -74,7 +71,7 @@ DeepSeek Harness 的本地记账插件：一句话或截图就能记账，自动
 - 记账：会话里说「午饭 35 微信」或发一张支付截图 → 确认卡片 → 入账
 - 查询：本月花多少 / 分类构成 / 最大一笔 / 按商户筛
 - 月报：`reports/YYYY-MM.md`（净支出 = 支出 − 退款）
-- 修订 / 作废：追加 `op=revise|void` 行，不改历史
+- 修订 / 作废：改动以新增记录的方式保存，历史不会被改写
 - 两级分类 + 规则；微信支付账单 CSV 导入
 - 侧边栏「📒 个人记账」面板：月概览 · 分类构成 · 快速记一笔 · 明细 · 月报
 - 可选邮箱账单识别（默认关）：只读 IMAP → 候选 → 解析 PDF/HTML/CSV → 预览 → 确认导入；支持多个邮箱
@@ -83,22 +80,19 @@ DeepSeek Harness 的本地记账插件：一句话或截图就能记账，自动
 
 - 账本、索引、月报都在本机 `~/.dsh/ledger`；不接支付平台、不上传云端
 - 邮箱账单识别默认关闭，未启用不联网
-- 邮箱只读（SELECT / SEARCH / FETCH）：不发信、不删信、不改标签
+- 邮箱只读：不发信、不删信、不改标签
 - 只认白名单银行域名；你勾选候选后才下载附件
 - 每一批导入都要你确认，不会自动入账
-- 邮箱授权码只存本机（0600），不进对话、不进日志
+- 邮箱授权码只存本机，不进对话、不进日志
 - 识别时文本 / 图片会发给模型服务商；LLM 只负责理解与解释，存储与算数由本地代码完成
 
-## 数据目录 `~/.dsh/ledger`
+## 你的数据
 
-| 文件 | 作用 |
-|---|---|
-| `YYYY/MM/DD.csv` | 事实层，append-only |
-| `index.db` | SQLite 索引，可重建 |
-| `rules.json` | 分类规则 |
-| `reports/YYYY-MM.md` | 月报快照 |
-| `email-settings.json` / `email-scan-state.json` / `email-imports/` | 邮箱设置与导入记录 |
-| `.secrets.json` | 邮箱授权码（0600，不进 git） |
+- `YYYY/MM/DD.csv` — 一天一个文件；事实来源
+- `reports/YYYY-MM.md` — 月报快照
+- `rules.json` — 你的分类规则
+
+整个目录都是纯文本：可以复制、备份、带走。邮箱账单的设置与导入记录也在这里；邮箱授权码单独保存在本机，不会进入代码仓库。
 
 ## 开发
 
@@ -108,7 +102,7 @@ DeepSeek Harness 的本地记账插件：一句话或截图就能记账，自动
 - `lib/client.js` — 浏览器端：侧边栏入口 + 抽屉面板（含 ⚙ 设置）
 - 依赖：imapflow、mailparser、pdfjs-dist；测试用 pdfkit 生成 PDF 夹具
 
-    cd ~/dsh-ledger && node --test   # 32 个测试
+    cd ~/dsh-ledger && node --test
 
 ## 安装（插件市场）
 
