@@ -49,7 +49,7 @@ DeepSeek Harness 的本地记账插件：一句话或截图就能记账，自动
 
 插件 → 实验性插件「自定义插件索引」→ 发现 → 添加索引源：
 
-    https://raw.githubusercontent.com/chng/dsh-plugin-ledger/main/market/index.json
+    https://cdn.jsdelivr.net/gh/chng/dsh-plugin-ledger@main/market/index.json
 
 选「记账助手 · 个人记账」→ 安装。
 

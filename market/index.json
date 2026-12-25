@@ -29,7 +29,7 @@
         "en": "Local-first bookkeeping for DSH: record by text or screenshot, auto categories, monthly reports and queries. Optional email statement ingestion is off by default (read-only IMAP, allowlist, per-item confirmation).",
         "zh": "本地记账 DSH 插件：一句话 / 截图记账、自动分类、月报与查账；可选邮箱账单识别默认关闭（只读 IMAP · 白名单 · 逐笔确认）。"
       },
-      "icon": "https://raw.githubusercontent.com/chng/dsh-plugin-ledger/main/icon.svg",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8cmVjdCB4PSI4IiB5PSI2IiB3aWR0aD0iNDgiIGhlaWdodD0iNTIiIHJ4PSI4IiBmaWxsPSIjMmY2ZjU3Ii8+CiAgPHJlY3QgeD0iMTQiIHk9IjEyIiB3aWR0aD0iMzYiIGhlaWdodD0iNDAiIHJ4PSI0IiBmaWxsPSIjZjNlZmUyIi8+CiAgPHBhdGggZD0iTTIyIDI0aDI0TTIyIDMxaDI0TTIyIDM4aDE0IiBzdHJva2U9IiMyZjZmNTciIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSI0NCIgY3k9IjQ0IiByPSI3LjUiIGZpbGw9IiNlMGEwMzAiLz4KICA8cGF0aCBkPSJNNDQgMzkuNXY5TTQxIDQxLjVoNk00MSA0Ni41aDYiIHN0cm9rZT0iIzJmNmY1NyIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K",
       "author": "chng",
       "homepage": "https://github.com/chng/dsh-plugin-ledger#readme",
       "repository": {
