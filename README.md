@@ -17,6 +17,8 @@ Local-first bookkeeping for DeepSeek Harness: record by a sentence or a screensh
 - Two-level categories + rules; WeChat Pay CSV import
 - Sidebar "📒 个人记账" panel: monthly overview · category breakdown · quick add · recent entries · report
 - Optional email statement ingestion (off by default): read-only IMAP → candidates → parse PDF/HTML/CSV → preview → confirm import; multiple mailboxes supported
+- **WeChat channel (recommended: connect dsh-im)**: send text, a voice message (WeChat's transcription), or a payment screenshot in WeChat — the same ledger tools record it
+- **AI finance assistant**: ask DSH in plain language — "where did my money go this month?", "how does it compare with last month?", "how could I save?" — it reads the ledger, computes the numbers, and gives analysis and suggestions
 
 ### Safety boundaries
 
@@ -75,6 +77,8 @@ DeepSeek Harness 的本地记账插件：一句话或截图就能记账，自动
 - 两级分类 + 规则；微信支付账单 CSV 导入
 - 侧边栏「📒 个人记账」面板：月概览 · 分类构成 · 快速记一笔 · 明细 · 月报
 - 可选邮箱账单识别（默认关）：只读 IMAP → 候选 → 解析 PDF/HTML/CSV → 预览 → 确认导入；支持多个邮箱
+- **微信渠道（推荐搭配 dsh-im）**：在微信里发文字、语音（微信语音转文字）或支付截图，也能记账
+- **AI 财务助理**：用自然语言问 DSH「这个月钱花哪儿了」「比上月多多少」「怎么省」—— 它会查账、算数、给分析和建议
 
 ## 安全边界
 
