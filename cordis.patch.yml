@@ -1,0 +1,4 @@
+# dsh-plugin-ledger bundle patch
+- insert:
+    - id: ledger
+      name: dsh-plugin-ledger

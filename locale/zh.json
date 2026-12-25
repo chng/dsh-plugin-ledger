@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "记账助手 · 个人记账",
+    "description": "本地 CSV 账本：记账 / 查账 / 月报；侧边栏「📒 个人记账」入口。数据留在 ~/.dsh/ledger。",
+    "detail": "docs/DETAIL.md"
+  }
+}

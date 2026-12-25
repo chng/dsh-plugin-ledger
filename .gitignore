@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+*.log
+.env
+.secrets.json
+email-settings.json
+email-scan-state.json
+email-imports/
