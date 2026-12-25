@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Ledger · Personal bookkeeping",
-    "description": "Local CSV ledger: record, query, monthly report; sidebar entry 📒 个人记账. Data stays in ~/.dsh/ledger.",
+    "description": "Local-first bookkeeping for DSH: record by text or screenshot, auto categories, monthly reports and queries. Optional email statement ingestion is off by default (read-only IMAP · allowlist · per-item confirm).",
     "detail": "docs/DETAIL.md"
   }
 }

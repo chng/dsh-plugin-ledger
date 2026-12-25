@@ -1,9 +1,8 @@
 {
   "name": "dsh-plugin-ledger",
   "version": "1.1.0",
-  "private": true,
   "type": "module",
-  "description": "记账助手：本地 CSV 账本 + SQLite 索引 + DSH 侧边栏「📒 个人记账」入口 + ledger_* 工具 + 可选邮箱账单识别",
+  "description": "本地记账的 DSH 插件：一句话或截图就能记账，自动分类、月报与查账；可选邮箱账单识别（默认关，只读 IMAP、逐笔确认）。",
   "main": "lib/index.mjs",
   "exports": {
     ".": "./lib/index.mjs",
@@ -18,7 +17,9 @@
     "docs",
     "icon.svg",
     "cordis.patch.yml",
-    "README.md"
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "dsh": {
     "bundle": {
@@ -52,5 +53,13 @@
   "homepage": "https://github.com/chng/dsh-plugin-ledger#readme",
   "bugs": {
     "url": "https://github.com/chng/dsh-plugin-ledger/issues"
-  }
+  },
+  "author": "chng",
+  "keywords": [
+    "dsh-plugin",
+    "ledger",
+    "bookkeeping",
+    "personal-finance",
+    "email-statements"
+  ]
 }
