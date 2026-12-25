@@ -1,5 +1,70 @@
 # dsh-plugin-ledger
 
+[English](#english) · [简体中文](#简体中文)
+
+## English
+
+Local-first bookkeeping for DeepSeek Harness: record by a sentence or a screenshot, get automatic categories, monthly reports and queries; optional email statement ingestion.
+
+**Your ledger stays on this computer** (`~/.dsh/ledger`). It is a per-day CSV ledger — readable, editable, and portable.
+
+### What it does
+
+- Record: say "lunch 35 WeChat" in a session, or send a payment screenshot → confirmation card → ledger entry
+- Query: monthly spending / category breakdown / largest transaction / filter by merchant
+- Monthly report: `reports/YYYY-MM.md` (net expense = expenses − refunds)
+- Revise / void: append an `op=revise|void` row; history is never rewritten
+- Two-level categories + rules; WeChat Pay CSV import
+- Sidebar "📒 个人记账" panel: monthly overview · category breakdown · quick add · recent entries · report
+- Optional email statement ingestion (off by default): read-only IMAP → candidates → parse PDF/HTML/CSV → preview → confirm import; multiple mailboxes supported
+
+### Safety boundaries
+
+- The ledger, index and reports live in `~/.dsh/ledger` on this machine; no payment-platform integration, no cloud upload
+- Email statement ingestion is off by default; it does not go online until you enable it
+- The mailbox is read-only (SELECT / SEARCH / FETCH): no sending, deleting, or flag changes
+- Only allowlisted bank domains are accepted; attachments are downloaded only after you tick a candidate
+- Every import needs your confirmation; nothing is posted automatically
+- Mailbox auth codes are stored locally (0600) — never in chat or logs
+- Text/images are sent to the model provider for recognition; the LLM only understands and explains — storage and arithmetic are done by local code
+
+### Data directory `~/.dsh/ledger`
+
+| File | Purpose |
+|---|---|
+| `YYYY/MM/DD.csv` | Fact layer (append-only) |
+| `index.db` | SQLite index (rebuildable) |
+| `rules.json` | Category rules |
+| `reports/YYYY-MM.md` | Monthly report snapshot |
+| `email-settings.json` / `email-scan-state.json` / `email-imports/` | Email settings & import log |
+| `.secrets.json` | Mailbox auth codes (0600, never in git) |
+
+### Development
+
+- `lib/core.mjs` — pure Node logic: CSV / index / dedupe / query / reports / WeChat CSV
+- `lib/email.mjs` — email statements: settings / IMAP / parsing / preview / import
+- `lib/index.mjs` — DSH host plugin: tools + systemPrompt + `/api/ledger/*`
+- `lib/client.js` — browser client: sidebar entry + overlay panel (with ⚙ Settings)
+- Dependencies: imapflow, mailparser, pdfjs-dist; pdfkit for PDF test fixtures
+
+    cd ~/dsh-ledger && node --test   # 32 tests
+
+### Install (plugin market)
+
+In DSH: Plugins → Experimental "Custom plugin index" → Discover → Add index source:
+
+    https://cdn.jsdelivr.net/gh/chng/dsh-plugin-ledger@main/market/index.json
+
+Pick "记账助手 · 个人记账" → Install.
+
+### License
+
+MIT
+
+---
+
+## 简体中文
+
 DeepSeek Harness 的本地记账插件：一句话或截图就能记账，自动分类、月报与查账；可选邮箱账单识别。
 
 **你的账本只存在这台电脑上**（`~/.dsh/ledger`）。数据是按天 CSV，可读、可改、可带走。
